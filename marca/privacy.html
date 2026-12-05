@@ -89,7 +89,7 @@
   <main class="wrap">
     <a class="brand" href="./">Marca</a>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 8 October 2026</p>
+    <p class="updated">Last updated: 5 December 2026</p>
 
     <p>
       Marca (“the app”, “we”, “us”) is a reading-habit app published by Adaba Studio.
@@ -102,18 +102,20 @@
     <div class="card">
       <strong>The short version:</strong> We don’t require an account, and your
       reading library never leaves your device. We collect product analytics and
-      masked screen recordings to make the app better, and an email address only if
-      you choose to leave one with feedback. No advertising, no selling of data, no
-      cross-app tracking.
+      screen recordings (with what you type masked) to make the app better, your
+      first name if you enter one, and an email address or phone number only if you
+      choose to leave one so we can write to you. No advertising, no selling of
+      data, no cross-app tracking.
     </div>
 
     <h2>1. Your reading data stays on your device</h2>
     <p>
       Everything you log in Marca — your library, reading sessions, page and time
-      progress, quotes and notes, daily goals, reminders, streaks, and the name you
-      optionally enter — is stored locally on your device using Apple’s on-device
-      database (SwiftData). This information is not transmitted to us and we cannot
-      access it. If you delete the app, this data is removed with it.
+      progress, quotes and notes, daily goals, reminders and streaks — is stored
+      locally on your device using Apple’s on-device database (SwiftData). This
+      information is not transmitted to us and we cannot access it. If you delete the
+      app, this data is removed with it. The one exception is the first name you
+      may enter, described in section 2.
     </p>
 
     <h2>2. Analytics</h2>
@@ -124,21 +126,26 @@
       <a href="https://posthog.com/" target="_blank" rel="noopener">PostHog</a>.
     </p>
     <ul>
-      <li>Events are tied to a random, app-generated identifier — <strong>not</strong> your name, email, Apple ID, or device advertising identifier.</li>
+      <li>Events are tied to a random, app-generated identifier — <strong>not</strong> your Apple ID or device advertising identifier.</li>
+      <li>If you enter a first name (since version 2.3), it is attached to that identifier so that, if you also choose to leave a phone number or email, we can greet you by name. You can leave the name empty or remove it in Settings.</li>
       <li>We do <strong>not</strong> use the IDFA and do <strong>not</strong> track you across other apps or websites.</li>
       <li>The titles of the books you read, your quotes, and your notes are <strong>not</strong> sent in these analytics events.</li>
+      <li>If you installed Marca from an Apple Ads ad, Apple’s AdServices framework tells us which campaign, ad group and keyword it was, so we can tell which ads work. It never tells us who you are.</li>
       <li>Analytics data is processed on servers located in the European Union.</li>
     </ul>
     <p>
       <strong>Screen recordings.</strong> To find screens that confuse people, the app
       may record how its own screens are used (taps and what is shown on screen),
-      also through PostHog in the EU. Text fields, your name, and your quotes and
-      notes are masked in these recordings, and nothing outside Marca is recorded.
+      also through PostHog in the EU. Everything you type, and your quotes and notes,
+      are masked in these recordings. What Marca shows on screen can appear in them,
+      such as book titles and covers, and the first name you entered when a screen
+      greets you with it. Nothing outside Marca is recorded.
     </p>
     <p class="muted">
       In App Store terms this is “Usage Data” (Product Interaction and Other Usage
-      Data). It is not used for tracking. It is linked to the random identifier
-      above, and so to an email address if you choose to give us one (section 3).
+      Data), plus “Contact Info” (Name, and Email Address or Phone Number when you
+      choose to give them, sections 3 and 3b). It is not used for tracking. It is
+      linked to the random identifier above.
     </p>
 
     <h2>3. Feedback you send us</h2>
@@ -147,6 +154,16 @@
       message you write and, only if you choose to enter it, your email address.
       We use them solely to understand the problem and to reply to you. Ask us at any
       time to delete them.
+    </p>
+
+    <h2>3b. Talking to the maker (WhatsApp or iMessage)</h2>
+    <p>
+      At the end of setup, Marca’s maker asks whether you’d like him to write to you.
+      If you choose to enter your phone number and tap Send, it is stored with the
+      random identifier above (PostHog, EU), used only to message you on WhatsApp or
+      iMessage about Marca, and never shared or used for marketing lists. Skip it and
+      nothing is collected. Ask us at any time to stop writing or to delete the
+      number.
     </p>
 
     <h2>4. Book search</h2>
