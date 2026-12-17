@@ -1,0 +1,5 @@
+# Adaba Studio. Every crawler is welcome, AI assistants included.
+User-agent: *
+Allow: /
+
+Sitemap: https://adabastudio.github.io/sitemap.xml

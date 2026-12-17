@@ -2,370 +2,334 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marca — read first, then scroll</title>
-  <meta name="description" content="Marca locks the apps that eat your evenings until you have read. Ten minutes with a book opens them for the rest of the day. A reading app for people who keep losing to their phone.">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Marca — read first, then scroll">
-  <meta property="og:description" content="Lock Instagram and TikTok until you have read. Ten minutes with a book opens them until midnight.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marca: lock Instagram and TikTok until you've read | iPhone app</title>
+  <meta name="description" content="Marca keeps Instagram, TikTok and any app you choose locked until you've read today. Ten minutes with any book, paper, Kindle or audiobook, opens them until midnight. iPhone.">
+  <link rel="canonical" href="https://adabastudio.github.io/marca/">
+  <meta name="theme-color" content="#FAF6EF">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Marca">
+  <meta property="og:title" content="Instagram can wait ten minutes.">
+  <meta property="og:description" content="Marca locks the apps you lose your evenings to until you've read. Ten minutes with any book opens them until midnight.">
   <meta property="og:url" content="https://adabastudio.github.io/marca/">
-  <meta property="og:image" content="https://adabastudio.github.io/marca/icon.png">
-
-  <link rel="icon" type="image/png" href="icon.png">
-  <style>
-    :root {
-      --bg:        #FAF6EF;
-      --surface:   #FFFFFF;
-      --surfaceAlt:#F2EBE0;
-      --text:      #2B2620;
-      --muted:     #8A8175;
-      --accent:    #C9764A;
-      --accentSoft:#F4DFD0;
-      --success:   #6E8B5E;
-      --streak:    #E08A3C;
-      --hairline:  #E9E1D5;
-      --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: inherit; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-    /* ---------- Nav ---------- */
-    nav {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
-      background: rgba(250, 246, 239, 0.72);
-      border-bottom: 1px solid var(--hairline);
-    }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
-    .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-    .nav-links { display: flex; gap: 26px; font-size: 15px; color: var(--muted); }
-    .nav-links a { text-decoration: none; transition: color .15s; }
-    .nav-links a:hover { color: var(--text); }
-    @media (max-width: 620px) { .nav-links { display: none; } }
-
-    /* ---------- Hero ---------- */
-    .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accentSoft); color: var(--accent);
-      font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
-    }
-    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    h1 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(40px, 6vw, 62px);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin: 0 0 20px;
-    }
-    h1 .accent { color: var(--accent); font-style: italic; }
-    .lede { font-size: 19px; color: var(--muted); max-width: 30ch; margin: 0 0 32px; }
-    .cta-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .appstore {
-      display: inline-flex; align-items: center; gap: 11px;
-      background: #000; color: #fff; text-decoration: none;
-      padding: 13px 20px; border-radius: 14px;
-      transition: transform .15s ease, box-shadow .15s ease;
-      box-shadow: 0 8px 24px rgba(0,0,0,.18);
-    }
-    .appstore:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.24); }
-    .appstore small { display: block; font-size: 10px; line-height: 1.1; opacity: .85; letter-spacing: .02em; }
-    .appstore strong { display: block; font-size: 18px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
-    .hint { font-size: 13px; color: var(--muted); }
-
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 48px; }
-      .lede { margin-left: auto; margin-right: auto; }
-      .cta-row { justify-content: center; }
-      .pill { margin-left: auto; margin-right: auto; }
-    }
-
-    /* ---------- Phone mockup ---------- */
-    .phone-stage { display: flex; justify-content: center; }
-    .phone {
-      position: relative;
-      width: 300px; height: 612px;
-      background: #1a1714;
-      border-radius: 52px;
-      padding: 13px;
-      box-shadow: 0 40px 80px -24px rgba(43,38,32,.45), 0 0 0 1px rgba(0,0,0,.04);
-    }
-    .notch {
-      position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
-      width: 112px; height: 30px; background: #1a1714; border-radius: 0 0 18px 18px; z-index: 5;
-    }
-    .screen {
-      width: 100%; height: 100%; background: var(--bg);
-      border-radius: 40px; overflow: hidden;
-      display: flex; flex-direction: column;
-      padding: 52px 20px 20px;
-    }
-    .s-greet-sm { font-size: 13px; color: var(--muted); }
-    .s-greet { font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -0.01em; margin: 2px 0 18px; }
-
-    .ring-card {
-      background: var(--surface); border: 1px solid var(--hairline);
-      border-radius: 22px; padding: 18px; display: flex; align-items: center; gap: 16px;
-      box-shadow: 0 6px 18px rgba(43,38,32,.05);
-    }
-    .ring { position: relative; width: 78px; height: 78px; flex: none; }
-    .ring svg { transform: rotate(-90deg); }
-    .ring .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .ring .ring-num { font-size: 22px; font-weight: 700; line-height: 1; }
-    .ring .ring-unit { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-    .streak-line { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 15px; }
-    .streak-line .flame { color: var(--streak); display: inline-flex; }
-    .streak-line .flame svg { width: 15px; height: 15px; }
-    .ring-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-    .book-card {
-      margin-top: 14px; background: var(--surface); border: 1px solid var(--hairline);
-      border-radius: 22px; padding: 16px; display: flex; gap: 14px;
-      box-shadow: 0 6px 18px rgba(43,38,32,.05);
-    }
-    .cover {
-      width: 58px; height: 86px; border-radius: 8px; flex: none;
-      background: linear-gradient(150deg, #b8623a, #8f4a2c);
-      box-shadow: 0 6px 14px rgba(143,74,44,.35);
-      position: relative; overflow: hidden;
-    }
-    .cover::after { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.18); }
-    .book-meta { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-    .book-title { font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.2; }
-    .book-author { font-size: 12px; color: var(--muted); margin: 2px 0 12px; }
-    .bar { height: 7px; border-radius: 99px; background: var(--surfaceAlt); overflow: hidden; }
-    .bar > span { display: block; height: 100%; width: 64%; background: var(--accent); border-radius: 99px; }
-    .bar-label { font-size: 11px; color: var(--muted); margin-top: 6px; }
-
-    .start-btn {
-      margin-top: 16px; background: var(--accent); color: #fff; text-align: center;
-      font-weight: 600; font-size: 15px; padding: 15px; border-radius: 16px;
-      box-shadow: 0 10px 22px rgba(201,118,74,.38);
-    }
-    .s-tabbar {
-      margin-top: auto; display: flex; align-items: center; justify-content: space-around;
-      background: var(--surface); border: 1px solid var(--hairline);
-      border-radius: 22px; padding: 12px 8px; box-shadow: 0 6px 18px rgba(43,38,32,.06);
-    }
-    .s-tabbar .t { width: 18px; height: 18px; border-radius: 5px; background: var(--surfaceAlt); }
-    .s-tabbar .t.active { background: var(--accent); }
-    .s-tabbar .plus {
-      width: 38px; height: 38px; border-radius: 50%; background: var(--accent);
-      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 300;
-      box-shadow: 0 8px 18px rgba(201,118,74,.4);
-    }
-
-    /* ---------- Features ---------- */
-    section { padding: 64px 0; }
-    .section-head { text-align: center; max-width: 600px; margin: 0 auto 44px; }
-    .section-head h2 { font-family: var(--serif); font-size: clamp(28px, 4vw, 38px); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 12px; }
-    .section-head p { font-size: 17px; color: var(--muted); margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-    .feature {
-      background: var(--surface); border: 1px solid var(--hairline);
-      border-radius: 20px; padding: 26px 22px;
-      transition: transform .18s ease, box-shadow .18s ease;
-    }
-    .feature:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -18px rgba(43,38,32,.3); }
-    .ficon {
-      width: 46px; height: 46px; border-radius: 13px; background: var(--accentSoft);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--accent);
-    }
-    .ficon svg { width: 24px; height: 24px; }
-    .feature h3 { font-size: 18px; margin: 0 0 6px; letter-spacing: -0.01em; }
-    .feature p { font-size: 14.5px; color: var(--muted); margin: 0; }
-
-    /* ---------- Privacy band ---------- */
-    .band {
-      background: var(--text); color: var(--bg);
-      border-radius: 28px; padding: 56px 40px; text-align: center; margin: 24px 0;
-    }
-    .band .ficon { background: rgba(244,223,208,.16); color: var(--accentSoft); margin: 0 auto 20px; }
-    .band h2 { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 34px); font-weight: 600; margin: 0 0 14px; letter-spacing: -0.02em; }
-    .band p { font-size: 17px; color: rgba(250,246,239,.72); max-width: 52ch; margin: 0 auto; }
-
-    /* ---------- CTA ---------- */
-    .final { text-align: center; padding: 72px 0 40px; }
-    .final h2 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; letter-spacing: -0.02em; margin: 0 0 24px; }
-    .final .appstore { margin: 0 auto; }
-
-    /* ---------- Footer ---------- */
-    footer { border-top: 1px solid var(--hairline); padding: 36px 0 56px; }
-    .foot-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-    .foot-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-    .foot-brand img { width: 26px; height: 26px; border-radius: 7px; }
-    .foot-links { display: flex; gap: 24px; font-size: 15px; color: var(--muted); }
-    .foot-links a { text-decoration: none; }
-    .foot-links a:hover { color: var(--text); }
-    .copyright { width: 100%; font-size: 13px; color: var(--muted); margin-top: 8px; }
-  </style>
+  <meta property="og:image" content="https://adabastudio.github.io/marca/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/marca/icon.png">
+  <link rel="apple-touch-icon" href="/marca/icon.png">
+  <link rel="preload" href="/marca/assets/fonts/fraunces-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/marca/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "@id": "https://adabastudio.github.io/marca/#app",
+        "name": "Marca",
+        "alternateName": "Marca: Reading & Book Tracker",
+        "description": "An iPhone app that keeps the apps you choose (Instagram, TikTok, YouTube and others) locked until you have read today's goal, then opens them until midnight. It is also a book tracker with a reading timer, streaks, shelves and quotes.",
+        "operatingSystem": "iOS 18.0 or later",
+        "applicationCategory": "LifestyleApplication",
+        "applicationSubCategory": "Books, reading habit, app blocker",
+        "inLanguage": ["en", "fr", "de", "es"],
+        "url": "https://adabastudio.github.io/marca/",
+        "installUrl": "https://apps.apple.com/app/id6782170437",
+        "sameAs": ["https://apps.apple.com/app/id6782170437"],
+        "image": "https://adabastudio.github.io/marca/icon.png",
+        "screenshot": "https://adabastudio.github.io/marca/assets/img/shield.webp",
+        "featureList": [
+          "Lock chosen apps until today's reading goal is met (Read First)",
+          "Apps stay open until midnight once the goal is met",
+          "Any book counts: paper, ebook or audiobook",
+          "Two 5-minute passes a day, each opening only the app you tapped",
+          "Strict mode removes the passes",
+          "Reading timer with a Live Activity",
+          "Daily streak with one forgiven day a week",
+          "Book tracker with barcode scanning, shelves, ratings, notes and quotes",
+          "Home Screen widgets",
+          "No account, no ads"
+        ],
+        "offers": [
+          { "@type": "Offer", "name": "Download", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Marca+ Monthly", "price": "4.99", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Marca+ Yearly (7-day free trial for new subscribers)", "price": "29.99", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Marca+ Lifetime", "price": "49.99", "priceCurrency": "USD" }
+        ],
+        "publisher": { "@id": "https://adabastudio.github.io/#studio" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://adabastudio.github.io/#studio",
+        "name": "Adaba Studio",
+        "url": "https://adabastudio.github.io/",
+        "email": "adabastudio@gmail.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://adabastudio.github.io/marca/#site",
+        "name": "Marca",
+        "url": "https://adabastudio.github.io/marca/",
+        "publisher": { "@id": "https://adabastudio.github.io/#studio" }
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body data-page="home">
 
-  <nav>
-    <div class="wrap nav-inner">
-      <a class="brand" href="./">
-        <img src="icon.png" alt="Marca app icon">
-        Marca
-      </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="wrap hero">
-    <div class="hero-copy">
-      <span class="pill"><span class="dot"></span> Read first, then scroll</span>
-      <h1>Read first.<br>Then <span class="accent">scroll</span>.</h1>
-      <p class="lede">Marca locks the apps that eat your evenings until you have read. Ten quiet minutes with a book opens them for the rest of the day.</p>
-      <div class="cta-row">
-        <a class="appstore" href="https://apps.apple.com/app/id6782170437">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c.06 1.02-.36 2.03-.99 2.76-.66.76-1.74 1.35-2.79 1.27-.12-.99.39-2.04 1-2.71.66-.74 1.83-1.3 2.78-1.32zM20.5 17.04c-.55 1.27-.82 1.83-1.53 2.95-.99 1.55-2.39 3.49-4.12 3.5-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.05-3.32C-.02 16.62-.49 11.8 1.2 9.25c1.2-1.82 3.09-2.88 4.87-2.88 1.81 0 2.95 1 4.45 1 1.45 0 2.34-1 4.43-1 1.58 0 3.25.86 4.45 2.35-3.91 2.14-3.27 7.72.4 9.32z"/></svg>
-          <span><small>Download on the</small><strong>App Store</strong></span>
-        </a>
-        <span class="hint">Free on iPhone. iOS 18 or later.</span>
-      </div>
-    </div>
-
-    <div class="phone-stage">
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="screen">
-          <div class="s-greet-sm">Good evening</div>
-          <div class="s-greet">Tonight's pages</div>
-
-          <div class="ring-card">
-            <div class="ring">
-              <svg width="78" height="78" viewBox="0 0 78 78">
-                <circle cx="39" cy="39" r="33" fill="none" stroke="#F2EBE0" stroke-width="9"/>
-                <circle cx="39" cy="39" r="33" fill="none" stroke="#C9764A" stroke-width="9"
-                        stroke-linecap="round" stroke-dasharray="207" stroke-dashoffset="58"/>
-              </svg>
-              <div class="ring-label">
-                <span class="ring-num">7</span>
-                <span class="ring-unit">pages</span>
-              </div>
-            </div>
-            <div>
-              <div class="streak-line"><span class="flame"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 23c4.4 0 8-3.5 8-7.8 0-1.9-.7-3.6-1.8-5.3-.3 1.2-1.1 2-2 2 .9-2.6.2-5.6-2.4-8-.7 2-2 3.2-3.6 4.5C8 9.7 7 11.3 7 13c0 .6.1 1.2.3 1.7-.9-.2-1.6-1-2-2.2C4.4 13.6 4 15 4 15.2 4 19.5 7.6 23 12 23z"/></svg></span> 12 day streak</div>
-              <div class="ring-sub">3 pages to today's goal</div>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <div class="cover"></div>
-            <div class="book-meta">
-              <div class="book-title">The Midnight Library</div>
-              <div class="book-author">Matt Haig</div>
-              <div class="bar"><span></span></div>
-              <div class="bar-label">64% &middot; page 184 of 288</div>
-            </div>
-          </div>
-
-          <div class="start-btn">Start reading</div>
-
-          <div class="s-tabbar">
-            <div class="t active"></div>
-            <div class="t"></div>
-            <div class="plus">+</div>
-            <div class="t"></div>
-            <div class="t"></div>
-          </div>
-        </div>
-      </div>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="logo" href="/marca/"><img src="/marca/icon.png" alt="" width="32" height="32">Marca</a>
+      <nav class="head-nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/marca/read-to-unlock-apps/">Compare</a>
+        <a href="/marca/faq/">FAQ</a>
+        <a class="btn-store" data-place="header" href="https://apps.apple.com/app/id6782170437?pt=129061912&amp;ct=web-home&amp;mt=8">Get Marca</a>
+      </nav>
     </div>
   </header>
 
-  <section id="features" class="wrap">
-    <div class="section-head">
-      <h2>A gentle loop that keeps you reading</h2>
-      <p>Everything you need to turn “I wish I read more” into a daily habit — and nothing you don't.</p>
-    </div>
-    <div class="grid">
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 23c4.4 0 8-3.5 8-7.8 0-1.9-.7-3.6-1.8-5.3-.3 1.2-1.1 2-2 2 .9-2.6.2-5.6-2.4-8-.7 2-2 3.2-3.6 4.5C8 9.7 7 11.3 7 13c0 .6.1 1.2.3 1.7-.9-.2-1.6-1-2-2.2C4.4 13.6 4 15 4 15.2 4 19.5 7.6 23 12 23z"/></svg></div>
-        <h3>Daily streaks</h3>
-        <p>A forgiving streak with a free weekly freeze — built to keep beginners going, not to punish a missed night.</p>
+  <main>
+    <section class="wrap hero" data-hero>
+      <div>
+        <p class="eyebrow">Read to unlock, for iPhone</p>
+        <h1>Instagram can wait <em>ten minutes.</em></h1>
+        <p class="lede">Marca keeps the apps you lose your evenings to locked until you've read. Ten minutes with any book opens them until midnight.</p>
+        <a class="btn-store" data-place="hero" href="https://apps.apple.com/app/id6782170437?pt=129061912&amp;ct=web-home&amp;mt=8">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c.06 1.02-.36 2.03-.99 2.76-.66.76-1.74 1.35-2.79 1.27-.12-.99.39-2.04 1-2.71.66-.74 1.83-1.3 2.78-1.32zM20.5 17.04c-.55 1.27-.82 1.83-1.53 2.95-.99 1.55-2.39 3.49-4.12 3.5-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.05-3.32C-.02 16.62-.49 11.8 1.2 9.25c1.2-1.82 3.09-2.88 4.87-2.88 1.81 0 2.95 1 4.45 1 1.45 0 2.34-1 4.43-1 1.58 0 3.25.86 4.45 2.35-3.91 2.14-3.27 7.72.4 9.32z"/></svg>
+          <span class="two"><small>Download on the</small><span>App Store</span></span>
+        </a>
+        <p class="cta-note">Free to download. The lock is free for 7 days.</p>
       </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
-        <h3>Reading sessions</h3>
-        <p>A calm focus timer turns a vague intention into a few real, satisfying minutes with your book.</p>
+      <div class="hero-visual">
+        <div class="phone"><img src="/marca/assets/img/shield.webp" width="720" height="1565" alt="What you see when you open a locked app: Marca's Read first card over a blurred Instagram feed, with a Start reading button and 2 passes left." fetchpriority="high"></div>
       </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v16H4zM13 4h7v16h-7z" opacity=".25"/><path d="M5 4h5a1 1 0 011 1v15a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zm9 0h5a1 1 0 011 1v15a1 1 0 01-1 1h-5a1 1 0 01-1-1V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
-        <h3>Your library</h3>
-        <p>Currently reading, want to read, finished — a tidy, beautiful shelf for every book in your life.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h5v6c0 2.2-1.4 3.8-3.6 4.4L8 16c1.2-.4 1.8-1 1.9-2H7zm7 0h5v6c0 2.2-1.4 3.8-3.6 4.4L15 16c1.2-.4 1.8-1 1.9-2H14z"/></svg></div>
-        <h3>Quotes &amp; notes</h3>
-        <p>Keep every line that moves you. Your finished books become a personal library of ideas.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-7"/></svg></div>
-        <h3>Insights</h3>
-        <p>See the deeper story in how you read — pace, genres, and your patterns over the year.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-1.5 3L16 10H5"/></svg></div>
-        <h3>Yearly challenge</h3>
-        <p>Set a gentle goal for the year and watch it fill — encouraging, never competitive.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap">
-    <div class="band">
-      <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V5z"/></svg></div>
-      <h2>Private by design</h2>
-      <p>Marca is single-player and calm. Your reading life lives on your device — no accounts, no feeds, no social pressure. Just you and your books.</p>
-    </div>
-  </section>
+    <section class="section sand" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Read first. Scroll after.</h2>
+          <p>Pick the apps once. After that it takes ten minutes a day.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="phone sm"><img src="/marca/assets/img/shield.webp" width="720" height="1565" alt="Marca's lock screen over Instagram" loading="lazy"></div>
+            <h3>Open Instagram</h3>
+            <p>Instead of the feed, you get a quiet reminder: your book first.</p>
+          </div>
+          <div class="step">
+            <div class="phone sm"><img src="/marca/assets/img/session.webp" width="720" height="1565" alt="Marca's reading timer with The Midnight Library" loading="lazy"></div>
+            <h3>Read ten minutes</h3>
+            <p>Paper, Kindle, a library loan or an audiobook. Start the timer, or log it after.</p>
+          </div>
+          <div class="step">
+            <div class="phone sm"><img src="/marca/assets/img/today.webp" width="720" height="1565" alt="Marca's Today screen showing 6 of 10 minutes read and 4 more minutes to open the apps" loading="lazy"></div>
+            <h3>Your apps are open</h3>
+            <p>Until midnight. Read in the morning and it counts for the whole day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section class="wrap final">
-    <h2>Read first. Then scroll.</h2>
-    <a class="appstore" href="https://apps.apple.com/app/id6782170437">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c.06 1.02-.36 2.03-.99 2.76-.66.76-1.74 1.35-2.79 1.27-.12-.99.39-2.04 1-2.71.66-.74 1.83-1.3 2.78-1.32zM20.5 17.04c-.55 1.27-.82 1.83-1.53 2.95-.99 1.55-2.39 3.49-4.12 3.5-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.05-3.32C-.02 16.62-.49 11.8 1.2 9.25c1.2-1.82 3.09-2.88 4.87-2.88 1.81 0 2.95 1 4.45 1 1.45 0 2.34-1 4.43-1 1.58 0 3.25.86 4.45 2.35-3.91 2.14-3.27 7.72.4 9.32z"/></svg>
-      <span><small>Download on the</small><strong>App Store</strong></span>
-    </a>
-  </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The details</p>
+          <h2>Strict where it helps, kind where it doesn't.</h2>
+        </div>
+        <div class="facts">
+          <div class="fact"><h3>Any book counts</h3><p>No built-in reader to put up with. Read the book already on your nightstand.</p></div>
+          <div class="fact"><h3>One goal, not a toll</h3><p>You read once a day, not every time you open an app.</p></div>
+          <div class="fact"><h3>Two passes for real life</h3><p>A 5-minute pass opens only the app you tapped. Two a day, or none in Strict mode.</p></div>
+          <div class="fact"><h3>It trusts you</h3><p>No page photos, no quizzes. The lock is there for the moments you'd rather not decide.</p></div>
+          <div class="fact"><h3>Private by Apple's design</h3><p>Screen Time hands Marca sealed tokens. It never learns which apps you locked.</p></div>
+          <div class="fact"><h3>No account, no ads</h3><p>Nothing to sign up for. Your reading stays on your phone.</p></div>
+        </div>
+      </div>
+    </section>
 
-  <footer>
-    <div class="wrap foot-inner">
-      <a class="foot-brand" href="./" style="text-decoration:none">
-        <img src="icon.png" alt="Marca app icon"> Marca
+    <section class="section sand math">
+      <div class="wrap">
+        <div class="spines" aria-hidden="true">
+          <i style="height:70px;background:#C9764A"></i><i style="height:86px;background:#48705F"></i><i style="height:62px;background:#2B2620"></i><i style="height:78px;background:#B5892E"></i><i style="height:92px;background:#C9764A"></i><i style="height:68px;background:#48705F"></i><i style="height:74px;background:#2B2620"></i><i style="height:88px;background:#B5892E"></i><i style="height:66px;background:#C9764A"></i>
+        </div>
+        <p class="big">Ten minutes a day is about <em>nine books</em> a year.</p>
+        <p class="muted">At 45 pages an hour and 300 pages a book. Taken from the time you'd have scrolled anyway.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Also a book tracker</p>
+          <h2>A home for every book you read.</h2>
+          <p class="muted">The lock gets you to the book. The rest of Marca keeps you there.</p>
+          <ul class="ticks">
+            <li><strong>Add a book in seconds.</strong> Search, or scan the barcode.</li>
+            <li><strong>A streak that forgives.</strong> One missed day a week doesn't break it.</li>
+            <li><strong>Shelves, ratings, notes</strong> and the lines worth keeping.</li>
+            <li><strong>Your month in books,</strong> as a card you can share.</li>
+            <li><strong>Widgets and a Live Activity</strong> for the book you're reading.</li>
+          </ul>
+        </div>
+        <div class="split-shots">
+          <div class="phone sm"><img src="/marca/assets/img/library.webp" width="720" height="1565" alt="Marca's library of book covers" loading="lazy"></div>
+          <div class="phone sm"><img src="/marca/assets/img/streak.webp" width="720" height="1565" alt="Marca's streak calendar filled with covers, 45 days" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sand" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Free to track. Marca+ to lock.</h2>
+          <p>Try the lock for a week before you pay anything.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <p class="name">Marca</p>
+            <p class="price"><strong>Free</strong></p>
+            <ul>
+              <li>Track every book</li>
+              <li>Reading timer and Live Activity</li>
+              <li>Daily goal and streak</li>
+              <li>One reminder a day</li>
+              <li>Widgets</li>
+            </ul>
+          </div>
+          <div class="plan plus">
+            <p class="name">Marca+</p>
+            <p class="price"><strong>$29.99</strong> a year, first 7 days free</p>
+            <ul>
+              <li>Read First: lock any apps until you've read</li>
+              <li>Strict mode, with no passes</li>
+              <li>Full insights: pace, genres, formats</li>
+              <li>Every theme, unlimited quotes</li>
+              <li>A second daily goal</li>
+            </ul>
+            <p class="alt">Or $4.99 a month, or $49.99 once. US prices; the App Store shows yours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap maker">
+        <p class="eyebrow">Who makes it</p>
+        <p class="quote">"I built Marca because my evenings kept ending with an hour of scrolling and no pages. I make it alone, and I read every message."</p>
+        <p class="sig">Adrien, maker of Marca · <a href="mailto:adabastudio@gmail.com">adabastudio@gmail.com</a></p>
+      </div>
+    </section>
+
+    <section class="section sand">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2>Before you download</h2>
+        </div>
+        <div class="qa">
+          <details>
+            <summary>Does Marca check that I really read?</summary>
+            <div class="a"><p>No. You start the timer or log your minutes or pages, and Marca believes you. That's on purpose: it lets you read any book, anywhere. If you want proof, with page photos or quizzes, another app will suit you better. <a href="/marca/read-to-unlock-apps/">Here's how they compare.</a></p></div>
+          </details>
+          <details>
+            <summary>What if I need Instagram before I've read?</summary>
+            <div class="a"><p>Take a 5-minute pass. It opens only the app you tapped, and you get two a day. Strict mode removes them.</p></div>
+          </details>
+          <details>
+            <summary>Is the lock free?</summary>
+            <div class="a"><p>The lock (Read First) is part of Marca+, free for 7 days on the yearly plan. Tracking books, the timer and your streak stay free.</p></div>
+          </details>
+          <details>
+            <summary>Does it work on Android?</summary>
+            <div class="a"><p>No. Marca is for iPhone, iOS 18 or later.</p></div>
+          </details>
+        </div>
+        <p style="margin-top:28px"><a href="/marca/faq/">All questions and answers</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Guides</p>
+          <h2>Still deciding?</h2>
+        </div>
+        <div class="cards">
+          <a class="card" href="/marca/read-to-unlock-apps/">
+            <span class="kicker">Compared</span>
+            <h3>Read-to-unlock apps for iPhone</h3>
+            <p>Eight apps, and how each one decides you've read.</p>
+          </a>
+          <a class="card" href="/marca/block-instagram-until-you-read/">
+            <span class="kicker">How to</span>
+            <h3>Block Instagram until you've read</h3>
+            <p>What Screen Time can do alone, a free trick, and the apps.</p>
+          </a>
+          <a class="card" href="/marca/marca-vs-opal/">
+            <span class="kicker">Compared</span>
+            <h3>Marca vs Opal</h3>
+            <p>Less phone, or more books? They solve different problems.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <h2>Tonight, read <em>first.</em></h2>
+      <a class="btn-store" data-place="closing" href="https://apps.apple.com/app/id6782170437?pt=129061912&amp;ct=web-home&amp;mt=8">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c.06 1.02-.36 2.03-.99 2.76-.66.76-1.74 1.35-2.79 1.27-.12-.99.39-2.04 1-2.71.66-.74 1.83-1.3 2.78-1.32zM20.5 17.04c-.55 1.27-.82 1.83-1.53 2.95-.99 1.55-2.39 3.49-4.12 3.5-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.05-3.32C-.02 16.62-.49 11.8 1.2 9.25c1.2-1.82 3.09-2.88 4.87-2.88 1.81 0 2.95 1 4.45 1 1.45 0 2.34-1 4.43-1 1.58 0 3.25.86 4.45 2.35-3.91 2.14-3.27 7.72.4 9.32z"/></svg>
+        <span class="two"><small>Download on the</small><span>App Store</span></span>
       </a>
-      <div class="foot-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="mailto:adabastudio@gmail.com">Support</a>
+      <p class="cta-note">iPhone, iOS 18 or later. English, French, German, Spanish.</p>
+    </section>
+  </main>
+
+  <!--#footer-->
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="logo" href="/marca/"><img src="/marca/icon.png" alt="" width="32" height="32">Marca</a>
+          <p>Ten minutes of reading, then your apps. An iPhone app made by one person.</p>
+        </div>
+        <div>
+          <h4>Compare</h4>
+          <ul>
+            <li><a href="/marca/read-to-unlock-apps/">Read-to-unlock apps</a></li>
+            <li><a href="/marca/marca-vs-opal/">Marca vs Opal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="/marca/block-instagram-until-you-read/">Block Instagram until you read</a></li>
+            <li><a href="/marca/faq/">FAQ</a></li>
+            <li><a href="mailto:adabastudio@gmail.com">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/marca/privacy.html">Privacy</a></li>
+            <li><a href="/marca/terms.html">Terms</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="copyright">© 2026 <a href="../" style="color:inherit">Adaba Studio</a>. Made calmly.</div>
+      <p class="copy">© 2026 <a href="/">Adaba Studio</a></p>
     </div>
   </footer>
+  <!--/footer-->
 
+  <div class="sticky-cta" aria-hidden="false">
+    <div class="who"><img src="/marca/icon.png" alt=""><div><strong>Marca</strong><span>Read to unlock, for iPhone</span></div></div>
+    <a class="btn-store" data-place="sticky" href="https://apps.apple.com/app/id6782170437?pt=129061912&amp;ct=web-home&amp;mt=8">Get the app</a>
+  </div>
+
+  <script src="/marca/assets/site.js" defer></script>
 </body>
 </html>
