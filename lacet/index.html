@@ -36,15 +36,16 @@
     .line { padding-block: 88px; }
     .line h2 { font-size: clamp(38px, 5.6vw, 68px); max-width: 13ch; }
     .line p { color: var(--soft); font-size: 20px; max-width: 36ch; margin-top: 18px; }
-    .right { display: flex; flex-direction: column; align-items: flex-end; }
-    .right > * { width: min(100%, 560px); }
+    .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .phones img { width: 100%; height: auto; border-radius: 13% / 6%; border: 5px solid var(--ink); background: var(--ink); }
+    .phones img + img { margin-top: 64px; }
     .green { background: var(--green); }
     .green p { color: var(--ink); }
     .black { background: var(--ink); color: #fff; }
     .black p { color: #B9C2BB; }
     .bow { width: min(420px, 80%); height: auto; display: block; margin-bottom: 40px; }
     .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    @media (max-width: 760px) { .hero, .duo { grid-template-columns: 1fr; } .hero-art { order: -1; } .line { padding-block: 64px; } }
+    @media (max-width: 760px) { .hero, .duo { grid-template-columns: minmax(0, 1fr); } .hero-art { order: -1; } .line { padding-block: 64px; } }
     @media (prefers-reduced-motion: reduce) { .draw { animation: none; } }
   </style>
 </head>
@@ -64,10 +65,16 @@
       <h2>Reach your steps. Tie the bow.</h2>
       <p>Pick a daily goal. Two rest days a week are free, so one lazy Sunday never breaks your streak.</p>
     </div></section>
-    <section class="wrap line right"><div>
-      <h2>Never the same street twice.</h2>
-      <p>Black: the streets you know. Green: today. The rest is waiting for you.</p>
-    </div></section>
+    <section class="wrap line duo">
+      <div>
+        <h2>Never the same street twice.</h2>
+        <p>Black: the streets you know. Green: today. The rest is waiting for you.</p>
+      </div>
+      <div class="phones">
+        <img src="app-map.webp" width="780" height="1695" loading="lazy" alt="Lacet on an iPhone: a map of New York, streets already walked in black and today’s walk in green, 7,482 steps of 8,000.">
+        <img src="app-city.webp" width="780" height="1695" loading="lazy" alt="A walk in progress in dark mode, with every street walked in Manhattan in white.">
+      </div>
+    </section>
     <section class="black line"><div class="wrap">
       <h2>Your walks stay on your iPhone.</h2>
       <p>No account, no server for your routes. When you share a walk, Lacet hides where it starts and ends.</p>
