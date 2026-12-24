@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lacet: every walk makes your city bigger</title>
+  <meta name="description" content="Lacet counts your steps and draws every street you walk. Your phone stays in your pocket, your map fills up. Free, for iPhone.">
+  <meta property="og:title" content="Every walk makes your city bigger">
+  <meta property="og:description" content="Lacet counts your steps and draws every street you walk. For iPhone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adabastudio.github.io/lacet/">
+  <meta property="og:image" content="https://adabastudio.github.io/lacet/icon.png">
+  <link rel="canonical" href="https://adabastudio.github.io/lacet/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>
+    @font-face { font-family: Gabarito; src: url(gabarito.ttf) format("truetype"); font-weight: 400 900; font-display: swap; }
+    :root { --paper: #E8EBE7; --ink: #0E120F; --soft: #4B534D; --green: #2AE866; color-scheme: light; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--paper); color: var(--ink); font: 500 18px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+    h1, h2, .brand { font-family: Gabarito, -apple-system, sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1; text-wrap: balance; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+    .top { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; }
+    .brand { font-size: 24px; text-decoration: none; }
+    .top a:last-child { color: var(--soft); text-decoration: none; font-size: 16px; }
+    footer { color: var(--soft); font-size: 15px; padding-block: 40px 56px; display: flex; gap: 12px 28px; flex-wrap: wrap; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; padding-block: 0 96px; }
+    .hero h1 { font-size: clamp(48px, 7.4vw, 92px); margin-bottom: 24px; }
+    .hero p { font-size: 21px; color: var(--soft); max-width: 30ch; }
+    .hero .soon { display: inline-block; margin-top: 32px; font: 600 20px/1 Gabarito, sans-serif; color: var(--ink); }
+    .hero-art { width: 100%; height: auto; display: block; }
+    .draw { stroke-dasharray: 1; animation: draw 1.8s .2s cubic-bezier(.6,0,.2,1) both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .line { padding-block: 88px; }
+    .line h2 { font-size: clamp(38px, 5.6vw, 68px); max-width: 13ch; }
+    .line p { color: var(--soft); font-size: 20px; max-width: 36ch; margin-top: 18px; }
+    .right { display: flex; flex-direction: column; align-items: flex-end; }
+    .right > * { width: min(100%, 560px); }
+    .green { background: var(--green); }
+    .green p { color: var(--ink); }
+    .black { background: var(--ink); color: #fff; }
+    .black p { color: #B9C2BB; }
+    .bow { width: min(420px, 80%); height: auto; display: block; margin-bottom: 40px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 760px) { .hero, .duo { grid-template-columns: 1fr; } .hero-art { order: -1; } .line { padding-block: 64px; } }
+    @media (prefers-reduced-motion: reduce) { .draw { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap top"><a class="brand" href="/lacet/">Lacet</a><a href="/">Adaba Studio</a></header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <h1>Every walk makes your city bigger.</h1>
+        <p>Lacet counts your steps and draws every street you walk.</p>
+        <span class="soon">Coming soon to iPhone. Free.</span>
+      </div>
+      <svg aria-label="A black sneaker. Its green lace leaves the shoe and becomes a route through the streets." viewBox="0 0 390 520" fill="none" stroke-linecap="round" stroke-linejoin="round" class="hero-art" role="img"><g transform="translate(0 -110)"><path d="M-20 590C80 540 150 560 235 522S350 470 420 486" stroke="#D3D9D4" stroke-width="34"></path><path d="M-7 -37M1 11L49 4L121 -17L175 -23M4 63L60 40L118 35L191 14L244 13L313 -3L416 -35M-38 129L29 114M82 90L136 87L200 65L253 52L323 45L377 33L427 18M-23 173L32 156M92 149L147 131L212 109L270 106M334 83L386 73M-7 227L35 213L111 200L166 176L211 169L285 155L337 144L401 123M-7 278L54 261L123 249L171 237L226 225L290 204L348 183L408 173M0 326L71 301M129 293L181 287L240 268L309 249L365 237L426 231M-45 382L12 373L81 350L134 345L198 327L251 312L308 305L374 292L434 274M83 407L145 391L200 388L261 362L324 358L377 345L433 321M-12 479L43 473L91 458L163 445L209 426L275 421L331 398M-5 526L58 524L116 499L170 491L236 483L288 461L344 448L406 431M56 565L129 557L185 538L243 522L299 521L358 496M-40 652L5 628L79 617L138 609L193 590L260 578L310 569L362 545L421 535M-38 129L-23 173L-7 227L-7 278M0 326L12 373L26 420L43 473L58 524M1 11L4 63L29 114L32 156L35 213L54 261L71 301L81 350M83 407L91 458L116 499L129 557L138 609M49 4L60 40L82 90L92 149L111 200L123 249L129 293L134 345L145 391L163 445L170 491M121 -17L118 35L136 87L147 131L166 176L171 237L181 287L198 327L200 388L209 426L236 483L243 522L260 578M175 -23L191 14L200 65L212 109L211 169L226 225M240 268L251 312L261 362L275 421L288 461L299 521L310 569M244 13L253 52L270 106L285 155L290 204L309 249L308 305L324 358L331 398L344 448L358 496M313 -3L323 45L334 83L337 144L348 183L365 237L374 292M377 345L397 393L406 431M377 33L386 73L401 123L408 173L426 231" stroke="#FAFBFA" stroke-width="7"></path><path d="M-7 227L54 261L129 293L198 327L261 362L331 398L406 431M427 18L386 73L337 144L290 204L240 268L198 327L145 391L91 458L58 524" stroke="#FFFFFF" stroke-width="13"></path></g><defs><linearGradient id="fade" x1="0" y1="190" x2="0" y2="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E8EBE7" stop-opacity="0"></stop><stop offset="1" stop-color="#E8EBE7"></stop></linearGradient></defs><path d="M-10 190H400V560H-10Z" fill="url(#fade)"></path><path d="M58 478V372C58 348 80 344 94 358C110 374 134 370 146 346L158 324C164 312 180 310 190 322L246 394C258 410 276 416 298 420C326 426 338 444 338 478Z" fill="#0E120F"></path><path d="M50 478H346V490C346 504 336 512 322 512H74C60 512 50 504 50 490Z" fill="#FFFFFF" stroke="#0E120F" stroke-width="5"></path><path d="M70 500H326" stroke="#C3CAC4" stroke-width="3" stroke-dasharray="1 9"></path><path d="M282 476C280 450 288 432 306 423" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3" fill="none"></path><path d="M60 398C84 404 104 420 110 476" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3" fill="none"></path><g fill="#FFFFFF"><circle cx="232" cy="408" r="8"></circle><circle cx="206" cy="376" r="8"></circle><circle cx="182" cy="344" r="8"></circle></g><path d="M232 408L262 384L206 376L240 352L182 344L214 322L196 300" stroke="#2AE866" stroke-width="10"></path><path d="M232 408L262 384L206 376L240 352L182 344L214 322L196 300" stroke="#0A7A30" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5.5 7.5"></path><path class="draw" pathLength="1" d="M196 300C188 270 200 262 198 217L145 281L83 297L81 240L71 191L129 183L181 177L171 127L226 115L290 94" stroke="#2AE866" stroke-width="11"></path><path d="M196 300C188 270 200 262 198 217L145 281L83 297L81 240L71 191L129 183L181 177L171 127L226 115L290 94" stroke="#0A7A30" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="6.1 8.2"></path><path d="M292 93L314 86" stroke="#0E120F" stroke-width="11"></path></svg>
+    </section>
+    <section class="green line"><div class="wrap">
+      <svg class="bow" viewBox="26 232 338 294" fill="none" stroke-linecap="round" role="img" aria-label="A white shoelace tied in a bow"><g stroke="#fff" stroke-width="24"><path d="M190 334C176 392 128 408 108 470M200 334C214 392 262 408 282 470M195 330C150 236 28 214 40 304C50 376 150 366 195 330M195 330C240 236 362 214 350 304C340 376 240 366 195 330"/></g><path d="M190 334C176 392 128 408 108 470M200 334C214 392 262 408 282 470M195 330C150 236 28 214 40 304C50 376 150 366 195 330M195 330C240 236 362 214 350 304C340 376 240 366 195 330" stroke="#0E120F" stroke-opacity=".3" stroke-width="3.1" stroke-dasharray="13.2 18"/><rect x="170" y="300" width="50" height="56" rx="20" fill="#fff"/><path d="M108 470L100 500M282 470L290 500" stroke="#0E120F" stroke-width="24"/></svg>
+      <h2>Reach your steps. Tie the bow.</h2>
+      <p>Pick a daily goal. Two rest days a week are free, so one lazy Sunday never breaks your streak.</p>
+    </div></section>
+    <section class="wrap line right"><div>
+      <h2>Never the same street twice.</h2>
+      <p>Black: the streets you know. Green: today. The rest is waiting for you.</p>
+    </div></section>
+    <section class="black line"><div class="wrap">
+      <h2>Your walks stay on your iPhone.</h2>
+      <p>No account, no server for your routes. When you share a walk, Lacet hides where it starts and ends.</p>
+    </div></section>
+  </main>
+  <footer class="wrap"><a href="/lacet/privacy">Privacy Policy</a><a href="/lacet/terms">Terms of Use</a><a href="mailto:adabastudio@gmail.com?subject=Lacet">adabastudio@gmail.com</a><span>© 2026 Adaba Studio</span></footer>
+</body>
+</html>
