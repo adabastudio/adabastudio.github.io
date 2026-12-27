@@ -33,10 +33,11 @@
 <p class="updated">Cindy · Last updated 27 December 2026</p>
 
 <p>
-  Cindy is a workout app made by Adaba Studio. It is designed to work on your
-  iPhone: your profile and workout history stay on your device. The only thing
-  that leaves it is anonymous usage statistics, described below, which help us
-  understand how the app is used and improve it. This policy explains what the
+  Cindy is a workout app made by Adaba Studio. Your profile and
+  workout history are stored on your device, not on a server of ours. What
+  leaves it is anonymous usage statistics, which include your goals and the
+  rounds and time of your workouts. They help us understand how the app is used
+  and improve it. This policy explains what the
   app keeps, what it sends, and where.
 </p>
 
@@ -58,24 +59,38 @@
     rounds of each workout you complete.</li>
 </ul>
 <p>
-  This data is stored <strong>only on your device</strong>, in the app's local
-  storage. It is never sent to us or to any third party. We hold no copy, so
-  deleting the app deletes it for good.
+  These records are kept <strong>on your device</strong>, in the app's local
+  storage, and deleting the app deletes them. Some of the same information is
+  also sent, without anything that says who you are, as part of the usage
+  statistics below.
 </p>
 
 <h2>Anonymous usage statistics</h2>
 <p>
   Starting with version 1.0.1, Cindy sends anonymous usage events to
   <a href="https://posthog.com">PostHog</a>, an analytics service, hosted in the
-  European Union (Frankfurt). For example: an onboarding step was viewed, a
-  workout was started, finished or discarded, with its name, round count and
-  duration, or the share sheet or the Cindy Pro screen was opened.
+  European Union (Frankfurt):
 </p>
+<ul>
+  <li><strong>App use</strong>: the app was installed, updated, opened or left,
+    and which onboarding steps were viewed.</li>
+  <li><strong>Your onboarding answers</strong>: whether you can do one round in
+    one go, your weekly session goal, your starting round goal, and whether you
+    start a workout right away.</li>
+  <li><strong>Your workouts</strong>: that one was chosen, started, finished or
+    discarded, with its name, its round goal and the one the app suggested, the
+    rounds done, its duration, whether it's a record, and how many workouts
+    you've done.</li>
+  <li><strong>Screens opened</strong>: the share sheet and the Cindy Pro
+    screen.</li>
+</ul>
 <p>
-  Along with these events, PostHog receives technical details about the app and
-  device: app version, iOS version, device model, language, whether reminders
-  are allowed, and a random identifier generated on your device. That identifier
-  isn't linked to your name, email, Apple ID, or any other app, and we never try
+  Along with these events, PostHog receives the time of each event and technical
+  details about the app and device: app version and how it was installed (App
+  Store or TestFlight), iOS version, device model, screen size, language, time
+  zone, whether you're on Wi-Fi or cellular, whether reminders are allowed, an
+  identifier for each session of use, and a random identifier generated on your
+  device. That random identifier isn't linked to your name, email, Apple ID, or any other app, and we never try
   to find out who you are. Your IP address isn't stored.
 </p>
 <p>
@@ -96,8 +111,9 @@
 <h2>Notifications</h2>
 <p>
   If you allow notifications, Cindy schedules reminders about your weekly goal
-  locally on your device, timed from your own workout history. No notification
-  data leaves your iPhone, and there is no push notification server. You can
+  locally on your device, timed from your own workout history. The reminders
+  themselves never leave your iPhone, and there is no push notification server;
+  the usage statistics only include whether reminders are allowed. You can
   turn reminders off at any time in Settings › Notifications › Cindy.
 </p>
 
