@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Again: the simple, free gym log for iPhone</title>
-  <meta name="description" content="Your last weight and reps are already filled in. One tap logs the set, and you see every lift go up. Free, no account, for iPhone.">
-  <meta property="og:title" content="Again: the simple, free gym log">
-  <meta property="og:description" content="One tap logs the set. See every lift go up. Free, no account, for iPhone.">
+  <title>Again: stay consistent, build muscle. Free gym log for iPhone</title>
+  <meta name="description" content="Log your sets in seconds, see what you did last time, and do a little better. Reminders on your training days. Free, no account, for iPhone.">
+  <meta property="og:title" content="Again: stay consistent, build muscle">
+  <meta property="og:description" content="Log your sets in seconds, and do a little better each time. Free, no account, for iPhone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adabastudio.github.io/again/">
-  <meta property="og:image" content="https://adabastudio.github.io/again/icon.png">
+  <meta property="og:image" content="https://adabastudio.github.io/again/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F2F2F7">
   <link rel="canonical" href="https://adabastudio.github.io/again/">
   <link rel="icon" type="image/png" href="icon.png">
@@ -41,12 +44,12 @@
     .phone { width: min(300px, 100%); justify-self: center; padding: 9px; background: #0C0C0E; border-radius: 52px; }
     .phone img { display: block; background: #F7F7F9; width: 100%; height: auto; border-radius: 43px; }
 
-    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .card { background: var(--card); border-radius: 26px; overflow: hidden; padding: 40px 40px 0; }
-    .card h2 { font-size: clamp(28px, 3.4vw, 38px); }
-    .card p { margin-top: 12px; max-width: 34ch; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--card); border-radius: 26px; overflow: hidden; padding: 34px 30px 0; display: flex; flex-direction: column; }
+    .card h2 { font-size: clamp(26px, 2.7vw, 30px); }
+    .card p { margin: 12px 0 32px; max-width: 34ch; }
     /* The phone runs off the bottom of the card. */
-    .cut { margin: 36px auto 0; width: min(320px, 100%); aspect-ratio: 320 / 452; overflow: hidden; padding: 9px 9px 0; background: #0C0C0E; border-radius: 50px 50px 0 0; }
+    .cut { margin: auto auto 0; width: min(320px, 100%); aspect-ratio: 320 / 452; overflow: hidden; padding: 9px 9px 0; background: #0C0C0E; border-radius: 50px 50px 0 0; }
     .cut img { display: block; background: #F7F7F9; width: 100%; height: auto; border-radius: 41px 41px 0 0; }
 
     .facts { background: var(--card); border-radius: 26px; margin-top: 20px; padding: 40px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px 48px; }
@@ -62,7 +65,7 @@
 
     footer { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block: 28px 48px; color: var(--soft); font-size: 15px; }
 
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
       .hero { grid-template-columns: minmax(0, 1fr); padding-block: 24px 56px; gap: 52px; }
       .cards, .facts { grid-template-columns: minmax(0, 1fr); }
       .card { padding: 30px 26px 0; }
@@ -81,45 +84,52 @@
   <main>
     <section class="wrap hero">
       <div>
-        <h1>The simple gym log.</h1>
-        <p>As fast as your Notes app, but it remembers every lift and shows you getting stronger.</p>
+        <h1>Stay consistent. Build muscle.</h1>
+        <p>Log your sets in seconds. See what you did last time, and do a little better.</p>
         <a class="store" href="https://apps.apple.com/app/id6782621561?pt=129061912&amp;ct=web-again&amp;mt=8">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c.06 1.02-.36 2.03-.99 2.76-.66.76-1.74 1.35-2.79 1.27-.12-.99.39-2.04 1-2.71.66-.74 1.83-1.3 2.78-1.32zM20.5 17.04c-.55 1.27-.82 1.83-1.53 2.95-.99 1.55-2.39 3.49-4.12 3.5-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.05-3.32C-.02 16.62-.49 11.8 1.2 9.25c1.2-1.82 3.09-2.88 4.87-2.88 1.81 0 2.95 1 4.45 1 1.45 0 2.34-1 4.43-1 1.58 0 3.25.86 4.45 2.35-3.91 2.14-3.27 7.72.4 9.32z"/></svg>
           Download on the App Store
         </a>
         <p class="note">Free. For iPhone with iOS 26 or later.</p>
       </div>
-      <div class="phone"><img src="app-log.webp" width="780" height="1694" alt="Logging a bench press in Again: three sets done, each 5 lb heavier than last time, and the next one already filled in at 180 lb for 7 reps."></div>
+      <div class="phone"><img src="app-progress.webp" width="780" height="1694" alt="The Progress screen: a streak of 47 workouts, 16 workouts in 30 days, workouts per week against a goal of 4, and the calendar for December."></div>
     </section>
 
     <div class="wrap">
       <div class="cards">
         <section class="card">
-          <h2>See every lift go up.</h2>
-          <p>Each exercise has its own chart. Again spots your personal records for you.</p>
-          <div class="cut"><img src="app-history.webp" width="780" height="1694" alt="Bench press history: best set 175 lb for 7 reps, and a chart rising from August to October."></div>
+          <h2>Beat your last workout.</h2>
+          <p>What you did last time sits right next to today, set by set. One tap logs the next one.</p>
+          <div class="cut"><img src="app-log.webp" width="780" height="1694" loading="lazy" alt="A bench press in progress: each set next to the one from last time, 5 lb heavier, and a record at 185 lb for 7 reps."></div>
         </section>
         <section class="card">
-          <h2>Know what to train.</h2>
-          <p>Six rings show the muscles you’ve worked this week, and the ones you’ve skipped.</p>
-          <div class="cut"><img src="app-today.webp" width="780" height="1694" alt="The Today screen, with six rings: chest, back, legs, shoulders, arms and core."></div>
+          <h2>See the muscles you train.</h2>
+          <p>The body lights up as you train, so you know what to work on next.</p>
+          <div class="cut"><img src="app-today.webp" width="780" height="1694" loading="lazy" alt="The Today screen: the week, and the muscles worked over the last 7 days shown on a body."></div>
+        </section>
+        <section class="card">
+          <h2>Watch your lifts go up.</h2>
+          <p>Every exercise keeps its history, its curve and its records.</p>
+          <div class="cut"><img src="app-history.webp" width="780" height="1694" loading="lazy" alt="Bench press history: best set 185 lb for 7 reps, up 20 lb in 3 months."></div>
         </section>
       </div>
 
       <section class="facts">
-        <h2>Free, with no limits.</h2>
+        <h2>Free and simple.</h2>
         <ul>
-          <li>Unlimited workouts, history and custom exercises.</li>
-          <li>No account, no ads, no in-app purchases.</li>
-          <li>114 exercises included, in kg or lb.</li>
-          <li>Your workout log lives on your iPhone. Export it anytime.</li>
+          <li>No subscription, no ads, no account.</li>
+          <li>Pick your days: a reminder comes an hour before, never more than once a day.</li>
+          <li>Rest timer on the Lock Screen, and a widget for your week.</li>
+          <li>114 exercises with a drawing, and you can add your own. In kg or lb.</li>
+          <li>In English and French.</li>
+          <li>Your workouts are saved on your iPhone. Export them whenever you like.</li>
         </ul>
       </section>
     </div>
 
     <section class="wrap end">
       <img src="icon.png" alt="" loading="lazy">
-      <h2>Log your next set with Again.</h2>
+      <h2>Ready for your next workout?</h2>
       <a class="store" href="https://apps.apple.com/app/id6782621561?pt=129061912&amp;ct=web-again&amp;mt=8">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c.06 1.02-.36 2.03-.99 2.76-.66.76-1.74 1.35-2.79 1.27-.12-.99.39-2.04 1-2.71.66-.74 1.83-1.3 2.78-1.32zM20.5 17.04c-.55 1.27-.82 1.83-1.53 2.95-.99 1.55-2.39 3.49-4.12 3.5-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.05-3.32C-.02 16.62-.49 11.8 1.2 9.25c1.2-1.82 3.09-2.88 4.87-2.88 1.81 0 2.95 1 4.45 1 1.45 0 2.34-1 4.43-1 1.58 0 3.25.86 4.45 2.35-3.91 2.14-3.27 7.72.4 9.32z"/></svg>
         Download on the App Store
