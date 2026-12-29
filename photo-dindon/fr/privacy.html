@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité | Photo Dindon</title>
+<meta name="description" content="Ce que Photo Dindon fait de tes photos&nbsp;: elles sont chiffrées, elles ne passent que par les téléphones de la partie, et rien n’est gardé.">
+<meta property="og:title" content="Confidentialité | Photo Dindon">
+<meta property="og:description" content="Ce que Photo Dindon fait de tes photos&nbsp;: elles sont chiffrées, elles ne passent que par les téléphones de la partie, et rien n’est gardé.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adabastudio.github.io/photo-dindon/fr/privacy.html">
+<meta property="og:image" content="https://adabastudio.github.io/photo-dindon/icon.png">
+<link rel="canonical" href="https://adabastudio.github.io/photo-dindon/fr/privacy.html">
+<link rel="alternate" hreflang="en" href="https://adabastudio.github.io/photo-dindon/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://adabastudio.github.io/photo-dindon/fr/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://adabastudio.github.io/photo-dindon/privacy.html">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+@font-face{font-family:Anybody;src:url(../anybody.ttf) format("truetype");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Hanken;src:url(../hanken.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--encre:#1B1420;--rouge:#C8172B;--sombre:#7A0C1C;--jaune:#FFD84A;--eau:#BFE3DC;--rose:#F7A6A0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--eau);color:var(--encre);font:500 18px/1.5 Hanken,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px} a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+img,svg{display:block}
+.large{max-width:1080px;margin-inline:auto;padding-inline:24px} .etroit{max-width:680px;margin-inline:auto;padding-inline:24px}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:24px} .haut nav{display:flex;gap:20px;font-size:16px} .haut a{white-space:nowrap} @media(max-width:480px){.haut nav a+a{display:none}}
+.marque{display:inline-flex;align-items:center;gap:12px;font:800 22px/1 Anybody,sans-serif;text-decoration:none} .marque img{width:40px;height:40px;border-radius:10px}
+h1,h2,h3{font-family:Anybody,sans-serif;font-weight:850;font-stretch:95%;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+h1 span,.prive h2 span{display:block;white-space:nowrap}
+footer{padding-block:40px 56px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:16px}
+main h1{font-size:clamp(38px,9vw,60px);margin-block:36px 14px} main h2{font-size:25px;margin-block:44px 10px} main p,li{margin-bottom:12px} main ul{padding-left:22px}
+</style>
+</head>
+<body>
+<header class="large haut"><a class="marque" href="./"><img src="../icon.png" alt="">Photo Dindon</a><nav><a href="../privacy.html" hreflang="en" lang="en">English</a><a href="/">Adaba Studio</a></nav></header>
+<main class="etroit">
+<h1>Confidentialité</h1>
+<p>Dernière mise à jour&nbsp;: 28 décembre 2026</p>
+<p>Photo Dindon est une app d’Adaba Studio. Nous ne recevons ni tes photos, ni ton prénom, ni aucune statistique. Voici ce que fait l’app, en détail.</p>
+
+<h2>Tes photos et tes vidéos</h2>
+<ul>
+<li>L’app te demande l’accès à ta galerie pour te proposer des photos et des vidéos. Ce choix se fait sur ton iPhone.</li>
+<li>Seules les photos et les vidéos que tu acceptes de mettre en jeu peuvent quitter ton iPhone. Avant l’envoi, l’app retire le lieu, la date et le son.</li>
+<li>Elles sont chiffrées de bout en bout (AES-256). La clé est dans l’invitation&nbsp;: seules les personnes qui l’ont peuvent les voir. Nous ne l’avons pas.</li>
+<li>L’app ne les enregistre pas chez les autres joueurs&nbsp;: elle les garde le temps de la partie, puis les efface.</li>
+</ul>
+<p>Deux limites à connaître&nbsp;: un joueur peut faire une capture d’écran, et toute personne qui a l’invitation peut entrer tant que la partie n’a pas commencé.</p>
+
+<h2>Ce qui passe par notre serveur</h2>
+<p>Les téléphones se parlent à travers un relais hébergé par Cloudflare. Il transmet des messages chiffrés sans pouvoir les lire, et n’en garde aucun. Pour faire son travail, il voit passer l’adresse IP, l’heure, la taille des messages, un numéro de partie et une étiquette par téléphone, tirés au hasard et différents à chaque invitation. L’adresse IP sert aussi à limiter les abus&nbsp;: elle reste en mémoire quelques minutes au plus, et nous ne l’enregistrons pas. Cloudflare traite ces données pour nous, selon <a href="https://www.cloudflare.com/privacypolicy/">sa politique de confidentialité</a>.</p>
+
+<h2>Ce qui reste sur ton iPhone</h2>
+<ul>
+<li>Ton prénom, que les autres joueurs voient pendant la partie.</li>
+<li>La liste des photos déjà jouées, pour ne pas te proposer toujours les mêmes. Ce sont des références, pas des copies.</li>
+<li>L’invitation en cours, 10 minutes au plus, si tu quittes l’app pendant le choix des photos.</li>
+</ul>
+<p>Supprimer l’app efface tout.</p>
+
+<h2>L’appareil photo</h2>
+<p>Il sert seulement à lire le QR code d’une partie. Aucune image n’est enregistrée.</p>
+
+<h2>Ce que l’app ne fait pas</h2>
+<p>Pas de compte, pas de publicité, pas de mesure d’audience, pas de suivi, pas de vente de données.</p>
+
+<h2>Tes choix</h2>
+<p>Tu peux retirer l’accès aux photos ou à l’appareil photo à tout moment dans Réglages. Pendant une partie, «&nbsp;Retirer la photo&nbsp;» fait disparaître une photo de tous les écrans. Nous n’avons aucune donnée sur toi à te communiquer ou à effacer, mais tu peux nous écrire pour toute question.</p>
+
+<h2>Enfants</h2>
+<p>L’app ne collecte aucune information personnelle, y compris sur les enfants. Un enfant devrait jouer avec des personnes que sa famille connaît.</p>
+
+<h2>Changements</h2>
+<p>Si cette page change, la date en haut change aussi.</p>
+
+<h2>Contact</h2>
+<p>Adaba Studio, <a href="mailto:adabastudio@gmail.com?subject=Photo%20Dindon">adabastudio@gmail.com</a></p>
+</main>
+<footer class="etroit"><a href="privacy.html">Confidentialité</a><a href="mailto:adabastudio@gmail.com?subject=Photo%20Dindon">adabastudio@gmail.com</a><a href="/">© 2026 Adaba Studio</a></footer>
+</body>
+</html>
