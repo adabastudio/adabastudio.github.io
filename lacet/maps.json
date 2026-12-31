@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "tiles": "https://tiles.openfreemap.org/planet",
+      "kind": "openmaptiles",
+      "credit": "OpenFreeMap © OpenMapTiles © OpenStreetMap"
+    }
+  ]
+}
